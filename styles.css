@@ -297,18 +297,28 @@ h3 {
 }
 
 .ticker {
+  --ticker-gap: clamp(2.5rem, 5vw, 4.5rem);
   overflow: hidden;
   border-block: 1px solid var(--line);
   background: var(--ink);
   color: white;
+  user-select: none;
 }
 
-.ticker div {
+.ticker-track {
   display: flex;
-  gap: 3rem;
   width: max-content;
   padding: 18px 0;
-  animation: scroll-x 26s linear infinite;
+}
+
+.ticker-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--ticker-gap);
+  padding-right: var(--ticker-gap);
+  will-change: transform;
+  animation: ticker-scroll 28s linear infinite;
 }
 
 .ticker span {
@@ -538,13 +548,13 @@ footer {
   font-weight: 700;
 }
 
-@keyframes scroll-x {
+@keyframes ticker-scroll {
   from {
     transform: translateX(0);
   }
 
   to {
-    transform: translateX(-50%);
+    transform: translateX(-100%);
   }
 }
 

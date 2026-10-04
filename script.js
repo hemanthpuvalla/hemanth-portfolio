@@ -1,9 +1,4 @@
 const glow = document.querySelector(".cursor-glow");
-const ticker = document.querySelector(".ticker div");
-
-if (ticker) {
-  ticker.innerHTML += ticker.innerHTML;
-}
 
 window.addEventListener("pointermove", (event) => {
   if (!glow) return;

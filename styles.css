@@ -467,7 +467,7 @@ h3 {
 }
 
 .ticker {
-  --ticker-gap: clamp(2.5rem, 5vw, 4.5rem);
+  --ticker-gap: clamp(1.5rem, 3vw, 2.5rem);
   overflow: hidden;
   border-block: 1px solid var(--line);
   background: var(--ink);
@@ -492,10 +492,22 @@ h3 {
 }
 
 .ticker span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ticker-gap);
   font-family: "Space Grotesk", Inter, sans-serif;
   font-size: clamp(1.2rem, 2.2vw, 2rem);
   font-weight: 700;
   white-space: nowrap;
+}
+
+.ticker span::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--orange);
 }
 
 .intro,

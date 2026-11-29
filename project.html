@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Details | Hemanth Kumar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="project-detail-page">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html#top" aria-label="Hemanth Kumar home">
+          <span class="brand-mark" aria-hidden="true">HK</span>
+          <span class="brand-name">Hemanth Kumar</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html#top">Home</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#work">Projects</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#education">Education</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+        <a class="header-action" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      </div>
+    </header>
+
+    <main class="project-detail-shell section-shell">
+      <a class="back-link" href="index.html#work">&larr; Back to Projects</a>
+
+      <section class="project-detail-card" aria-live="polite">
+        <div class="project-detail-media">
+          <img id="detail-image" src="assets/images/projects/downforce-thumbnail.png" alt="Project thumbnail" />
+        </div>
+        <div class="project-detail-copy">
+          <span id="detail-badge" class="exp-badge">Project Overview</span>
+          <h1 id="detail-title">Downforce</h1>
+          <p id="detail-meta" class="project-detail-meta">Hira Games · Simulation Racing Game</p>
+          <p id="detail-summary" class="project-detail-summary">Level Design and Track Editor Development.</p>
+          <div class="project-detail-placeholder">
+            <strong>Case Study Coming Soon</strong>
+            <p>Full project breakdown and design documentation will be added here.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="button primary" href="index.html#work">Back to Projects</a>
+            <a class="button ghost" href="index.html#contact">Contact Me</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const PROJECTS = {
+        downforce: {
+          title: "Downforce",
+          badge: "Featured Project",
+          meta: "Hira Games · Simulation Racing Game",
+          summary: "Level Design and Track Editor Development.",
+          image: "assets/images/projects/downforce-thumbnail.png",
+          alt: "Downforce simulation racing game thumbnail"
+        },
+        "learn-with-bheem": {
+          title: "Learn with Bheem",
+          badge: "Educational Learning App",
+          meta: "Green Gold Animation · Educational Learning App",
+          summary: "Designed 30+ learning games and activities within the app.",
+          image: "assets/learn-with-bheem.png",
+          alt: "Learn with Bheem app artwork"
+        },
+        "chhota-bheem-road-race": {
+          title: "Chhota Bheem Road Race",
+          badge: "Racing Game",
+          meta: "Green Gold Animation · Racing Game",
+          summary: "Designed routes, discovery moments, riddles, and progression systems.",
+          image: "assets/road-race.jpg",
+          alt: "Chhota Bheem Road Race game artwork"
+        },
+        "chhota-bheem-hexasort": {
+          title: "Chhota Bheem HexaSort",
+          badge: "Puzzle Game",
+          meta: "Green Gold Animation · Puzzle Game",
+          summary: "Puzzle Game developed at Green Gold Animation.",
+          image: "assets/hexa-sort.png",
+          alt: "Chhota Bheem HexaSort game artwork"
+        },
+        "key-quest-vr": {
+          title: "Key Quest VR",
+          badge: "VR Project",
+          meta: "VR Project",
+          summary: "VR Project.",
+          image: "assets/key-quest-vr.jpg",
+          alt: "Key Quest VR project artwork"
+        }
+      };
+
+      const slug = new URLSearchParams(window.location.search).get("project") || "downforce";
+      const data = PROJECTS[slug] || PROJECTS.downforce;
+
+      document.title = `${data.title} | Hemanth Kumar`;
+      document.getElementById("detail-title").textContent = data.title;
+      document.getElementById("detail-badge").textContent = data.badge;
+      document.getElementById("detail-meta").textContent = data.meta;
+      document.getElementById("detail-summary").textContent = data.summary;
+      const img = document.getElementById("detail-image");
+      img.src = data.image;
+      img.alt = data.alt;
+    </script>
+  </body>
+</html>
